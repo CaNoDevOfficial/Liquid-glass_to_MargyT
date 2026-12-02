@@ -13,6 +13,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/bodayse4real/TikYaicaTok margyt-src
           unzip -o liquidglass-src.zip -d margyt-src/examples/
+          sed -i 's/import android.graphics.PixelCopy;/import android.view.PixelCopy;/' margyt-src/examples/liquidglass/java/dev/glass/GlassDrawable.java 
           cd margyt-src
           python3 -m margyt.plugin examples/liquidglass
           mkdir -p ../out
