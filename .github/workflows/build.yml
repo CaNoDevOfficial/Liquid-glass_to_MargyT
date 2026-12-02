@@ -1,0 +1,23 @@
+name: Build plugin
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build
+        run: |
+          git clone --depth 1 https://github.com/bodayse4real/TikYaicaTok margyt-src
+          unzip -o liquidglass-src.zip -d margyt-src/examples/
+          cd margyt-src
+          python3 -m margyt.plugin examples/liquidglass
+          mkdir -p ../out
+          cp examples/liquidglass/*.mtp ../out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liquidglass-mtp
+          path: out/*.mtp 
